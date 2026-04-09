@@ -1,0 +1,14 @@
+on:
+  pull_request_target:
+    types: [opened]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}  # ← checks out attacker's code
+      - run: bash ./build.sh  # ← runs attacker's code
+        env:
+          SECRET: ${{ secrets.TEST_SECRET }}
